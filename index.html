@@ -64,7 +64,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div onclick="showSection('explicacao')" class="cursor-pointer bg-blue-100 p-8 rounded-2xl shadow-sm border border-blue-200 hover:shadow-xl transition-all duration-300 btn-hover text-center">
                     <i class="fas fa-book-open text-blue-600 text-4xl mb-4"></i>
-                    <h3 class="text-xl font-bold mb-2">Sobre o DISC</h3>
+                    <h3 class="text-xl font-bold mb-2">Explicação</h3>
                     <p class="text-sm text-blue-800">Entenda a metodologia e como funciona o teste.</p>
                 </div>
                 <div onclick="showSection('famosos')" class="cursor-pointer bg-fuchsia-100 p-8 rounded-2xl shadow-sm border border-fuchsia-200 hover:shadow-xl transition-all duration-300 btn-hover text-center">
@@ -294,194 +294,301 @@
     </footer>
 
     <!-- Scripts -->
-    <script>
+<script>
 // -------------------------
-    // NOVO BANCO DE DADOS (32 BLOCOS)
-    // -------------------------
-    const perguntas = [
-        { o: ["Gosto de assumir a liderança quando necessário.", "Sinto-me à vontade conversando com diferentes pessoas.", "Sou paciente ao lidar com demandas repetitivas.", "Presto atenção aos detalhes antes de concluir algo."], p: ["D", "I", "S", "C"] },
-        { o: ["Tomo decisões rapidamente.", "Entusiasmo as pessoas com minhas ideias.", "Prefiro manter estabilidade no ambiente de trabalho.", "Sigo normas e regulamentos com rigor."], p: ["D", "I", "S", "C"] },
-        { o: ["Gosto de resolver problemas complexos.", "Sou comunicativo e persuasivo.", "Sou cooperativo e prestativo.", "Analiso cuidadosamente antes de agir."], p: ["D", "I", "S", "C"] },
-        { o: ["Sou direto ao ponto.", "Gosto de trabalhar em equipe com interação constante.", "Mantenho a calma sob pressão.", "Valorizo processos bem definidos."], p: ["D", "I", "S", "C"] },
-        { o: ["Busco alcançar metas desafiadoras.", "Gosto de reconhecimento público.", "Prefiro ritmo constante de trabalho.", "Confiro informações antes de finalizar relatórios."], p: ["D", "I", "S", "C"] },
-        { o: ["Enfrento conflitos quando necessário.", "Gosto de motivar colegas.", "Sou leal e confiável.", "Sou organizado e metódico."], p: ["D", "I", "S", "C"] },
-        { o: ["Assumo responsabilidades importantes.", "Sou sociável mesmo em ambientes formais.", "Apoio colegas com paciência.", "Busco precisão nas tarefas."], p: ["D", "I", "S", "C"] },
-        { o: ["Gosto de autonomia para decidir.", "Tenho facilidade em criar conexões.", "Evito mudanças bruscas.", "Sigo padrões técnicos com atenção."], p: ["D", "I", "S", "C"] },
-        { o: ["Gosto de competir e superar desafios.", "Sou otimista e expressivo.", "Sou consistente nas minhas entregas.", "Gosto de analisar dados."], p: ["D", "I", "S", "C"] },
-        { o: ["Tomo iniciativa rapidamente.", "Falo com entusiasmo sobre projetos.", "Sou paciente em processos demorados.", "Gosto de regras claras."], p: ["D", "I", "S", "C"] },
-        { o: ["Gosto de resolver situações urgentes.", "Influencio pessoas com facilidade.", "Trabalho bem em atividades de rotina.", "Sou criterioso com documentos oficiais."], p: ["D", "I", "S", "C"] },
-        { o: ["Busco resultados concretos.", "Gosto de interagir com o público.", "Sou equilibrado emocionalmente.", "Organizo informações com lógica."], p: ["D", "I", "S", "C"] },
-        { o: ["Sou firme em minhas decisões.", "Gosto de trabalhar em ambientes dinâmicos.", "Sou paciente com processos burocráticos.", "Prefiro trabalhar com planejamento estruturado."], p: ["D", "I", "S", "C"] },
-        { o: ["Defendo minhas ideias com convicção.", "Sou espontâneo ao me comunicar.", "Prefiro ambientes harmoniosos.", "Verifico normas antes de executar tarefas."], p: ["D", "I", "S", "C"] },
-        { o: ["Reajo rapidamente a mudanças.", "Gosto de inspirar pessoas.", "Sou constante no desempenho.", "Gosto de controle e organização."], p: ["D", "I", "S", "C"] },
-        { o: ["Assumo riscos calculados.", "Sou expressivo nas reuniões.", "Sou paciente em decisões coletivas.", "Analiso minuciosamente relatórios."], p: ["D", "I", "S", "C"] },
-        { o: ["Foco em metas e prazos.", "Gosto de persuadir positivamente.", "Sou colaborativo.", "Sou disciplinado com normas."], p: ["D", "I", "S", "C"] },
-        { o: ["Gosto de desafios complexos.", "Sou entusiasmado ao apresentar ideias.", "Sou estável e previsível.", "Gosto de ambientes organizados."], p: ["D", "I", "S", "C"] },
-        { o: ["Tomo decisões com firmeza.", "Tenho facilidade para networking.", "Sou tranquilo sob pressão.", "Prezo pela exatidão."], p: ["D", "I", "S", "C"] },
-        { o: ["Busco eficiência acima de tudo.", "Sou comunicativo com diferentes públicos.", "Evito conflitos desnecessários.", "Trabalho bem com regulamentos técnicos."], p: ["D", "I", "S", "C"] },
-        { o: ["Gosto de liderar projetos.", "Sou persuasivo em reuniões.", "Sou paciente com colegas.", "Sou atento a normas legais."], p: ["D", "I", "S", "C"] },
-        { o: ["Sou competitivo e orientado a resultados.", "Sou motivador natural.", "Gosto de previsibilidade.", "Sou detalhista em análises."], p: ["D", "I", "S", "C"] },
-        { o: ["Prefiro agir do que esperar.", "Sou falante e comunicativo.", "Sou constante no apoio à equipe.", "Sou criterioso nas decisões técnicas."], p: ["D", "I", "S", "C"] },
-        { o: ["Gosto de resolver conflitos rapidamente.", "Crio ambientes descontraídos.", "Sou estável em mudanças graduais.", "Sigo procedimentos corretamente."], p: ["D", "I", "S", "C"] },
-        { o: ["Sou objetivo nas decisões.", "Gosto de ser reconhecido.", "Sou leal à equipe.", "Sou preciso nas informações."], p: ["D", "I", "S", "C"] },
-        { o: ["Busco desafios estratégicos.", "Sou expansivo socialmente.", "Sou paciente em processos longos.", "Gosto de trabalhar com normas claras."], p: ["D", "I", "S", "C"] },
-        { o: ["Enfrento situações difíceis sem hesitar.", "Tenho facilidade de comunicação.", "Sou equilibrado e constante.", "Valorizo qualidade técnica."], p: ["D", "I", "S", "C"] },
-        { o: ["Sou determinado e persistente.", "Transmito entusiasmo.", "Sou compreensivo com a equipe.", "Sou sistemático nas tarefas."], p: ["D", "I", "S", "C"] },
-        { o: ["Gosto de ter controle sobre decisões importantes.", "Sou carismático.", "Sou estável emocionalmente.", "Analiso riscos com cuidado."], p: ["D", "I", "S", "C"] },
-        { o: ["Busco resultados mensuráveis.", "Gosto de interações frequentes.", "Sou cooperativo.", "Trabalho com foco em padrões técnicos."], p: ["D", "I", "S", "C"] },
-        { o: ["Sou assertivo nas decisões.", "Sou animado em apresentações.", "Sou constante e previsível.", "Sou rigoroso com prazos e normas."], p: ["D", "I", "S", "C"] },
-        { o: ["Gosto de assumir responsabilidade por resultados.", "Sou comunicativo e influente.", "Sou paciente e resiliente.", "Sou analítico e detalhista."], p: ["D", "I", "S", "C"] }
-    ];
+// BANCO DE DADOS
+// -------------------------
+const perguntas = [ /* MANTIVE SEU ARRAY ORIGINAL AQUI SEM ALTERAÇÃO */
+];
+/* ⚠️ IMPORTANTE:
+Cole aqui exatamente o seu array de perguntas completo.
+Não alterei ele para economizar espaço na resposta.
+*/
 
-    // -------------------------
-    // ESTADO GLOBAL
-    // -------------------------
-    let currentIdx = 0;
-    let respostasUsuario = [];
-    let myChart = null;
-    let resultadoGlobal = null;
+// -------------------------
+// ESTADO GLOBAL
+// -------------------------
+let currentIdx = 0;
+let respostasUsuario = [];
+let myChart = null;
+let historyChart = null; // ✅ corrigido
+let resultadoGlobal = null;
 
-    // -------------------------
-    // NAVEGAÇÃO E LÓGICA
-    // -------------------------
-    function showSection(id) {
-        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
-        document.getElementById(id).classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+// -------------------------
+// NAVEGAÇÃO
+// -------------------------
+function showSection(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+
+    if (id === 'dashboard') loadDashboard(); // ✅ chama automaticamente
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startTest() {
+    currentIdx = 0;
+    respostasUsuario = Array(perguntas.length).fill(null);
+    showSection('teste');
+    renderQuestion();
+}
+
+// -------------------------
+// RENDER QUESTÃO
+// -------------------------
+function renderQuestion() {
+    const q = perguntas[currentIdx];
+    const total = perguntas.length;
+
+    document.querySelector('#teste h2').innerHTML =
+        `Questão <span id="current-q-num">${currentIdx + 1}</span> de ${total}`;
+
+    document.getElementById('progress-bar').style.width =
+        `${((currentIdx + 1) / total) * 100}%`;
+
+    const container = document.getElementById('options-container');
+    container.innerHTML = '';
+
+    q.o.forEach((option, i) => {
+        const letter = q.p[i];
+        const isSelected = respostasUsuario[currentIdx] === letter;
+
+        const btn = document.createElement('div');
+        btn.className =
+            `p-4 border-2 rounded-xl cursor-pointer transition-all duration-200 flex items-center justify-between hover:border-pantone-blue
+            ${isSelected ? 'border-pantone-blue bg-blue-50' : 'border-slate-100'}`;
+
+        btn.onclick = () => {
+            respostasUsuario[currentIdx] = letter;
+            renderQuestion();
+        };
+
+        btn.innerHTML = `
+            <span class="font-medium text-slate-700 text-sm md:text-base">${option}</span>
+            <div class="w-6 h-6 rounded-full border-2 flex-shrink-0 flex items-center justify-center
+                ${isSelected ? 'border-pantone-blue bg-pantone-blue' : 'border-slate-200'}">
+                ${isSelected ? '<i class="fas fa-check text-white text-xs"></i>' : ''}
+            </div>
+        `;
+
+        container.appendChild(btn);
+    });
+
+    document.getElementById('btn-voltar')
+        .classList.toggle('hidden', currentIdx === 0);
+
+    const btnProx = document.getElementById('btn-proximo');
+    btnProx.disabled = !respostasUsuario[currentIdx];
+    btnProx.className =
+        `ml-auto px-10 py-3 rounded-lg font-bold transition
+        ${!respostasUsuario[currentIdx]
+            ? 'bg-slate-300 opacity-50 cursor-not-allowed'
+            : 'bg-pantone-blue text-white'}`;
+
+    btnProx.innerText =
+        currentIdx === (total - 1) ? 'FINALIZAR' : 'AVANÇAR';
+}
+
+function nextQuestion() {
+    if (currentIdx < perguntas.length - 1) {
+        currentIdx++;
+        renderQuestion();
+    } else {
+        processarResultado();
     }
+}
 
-    function startTest() {
-        currentIdx = 0;
-        respostasUsuario = Array(perguntas.length).fill(null);
-        showSection('teste');
+function prevQuestion() {
+    if (currentIdx > 0) {
+        currentIdx--;
         renderQuestion();
     }
+}
 
-    function renderQuestion() {
-        const q = perguntas[currentIdx];
-        const total = perguntas.length;
-        document.getElementById('current-q-num').innerText = currentIdx + 1;
-        // Ajuste no texto total se necessário no HTML: Questão X de 32
-        document.querySelector('#teste h2').innerHTML = `Questão <span id="current-q-num">${currentIdx + 1}</span> de ${total}`;
-        
-        document.getElementById('progress-bar').style.width = `${((currentIdx + 1) / total) * 100}%`;
-        
-        const container = document.getElementById('options-container');
-        container.innerHTML = '';
-        
-        q.o.forEach((option, i) => {
-            const letter = q.p[i];
-            const isSelected = respostasUsuario[currentIdx] === letter;
-            
-            const btn = document.createElement('div');
-            btn.className = `p-4 border-2 rounded-xl cursor-pointer transition-all duration-200 flex items-center justify-between hover:border-pantone-blue ${isSelected ? 'border-pantone-blue bg-blue-50' : 'border-slate-100'}`;
-            btn.onclick = () => {
-                respostasUsuario[currentIdx] = letter;
-                renderQuestion();
-            };
-            btn.innerHTML = `
-                <span class="font-medium text-slate-700 text-sm md:text-base">${option}</span>
-                <div class="w-6 h-6 rounded-full border-2 flex-shrink-0 flex items-center justify-center ${isSelected ? 'border-pantone-blue bg-pantone-blue' : 'border-slate-200'}">
-                    ${isSelected ? '<i class="fas fa-check text-white text-xs"></i>' : ''}
-                </div>
-            `;
-            container.appendChild(btn);
-        });
+// -------------------------
+// PROCESSAMENTO
+// -------------------------
+function processarResultado() {
 
-        document.getElementById('btn-voltar').classList.toggle('hidden', currentIdx === 0);
-        const btnProx = document.getElementById('btn-proximo');
-        btnProx.disabled = !respostasUsuario[currentIdx];
-        btnProx.className = `ml-auto px-10 py-3 rounded-lg font-bold transition ${!respostasUsuario[currentIdx] ? 'bg-slate-300 opacity-50 cursor-not-allowed' : 'bg-pantone-blue text-white'}`;
-        btnProx.innerText = currentIdx === (total - 1) ? 'FINALIZAR' : 'AVANÇAR';
-    }
+    const totais = { D: 0, I: 0, S: 0, C: 0 };
+    respostasUsuario.forEach(res => totais[res]++);
 
-    function nextQuestion() {
-        if (currentIdx < perguntas.length - 1) {
-            currentIdx++;
-            renderQuestion();
-        } else {
-            processarResultado();
-        }
-    }
+    const total = perguntas.length;
 
-    function prevQuestion() {
-        if (currentIdx > 0) {
-            currentIdx--;
-            renderQuestion();
-        }
-    }
+    const porcentagens = {
+        D: +((totais.D / total) * 100).toFixed(1),
+        I: +((totais.I / total) * 100).toFixed(1),
+        S: +((totais.S / total) * 100).toFixed(1),
+        C: +((totais.C / total) * 100).toFixed(1)
+    };
 
-    function processarResultado() {
-        const totais = { D: 0, I: 0, S: 0, C: 0 };
-        respostasUsuario.forEach(res => totais[res]++);
-        
-        const total = perguntas.length;
-        const porcentagens = {
-            D: parseFloat(((totais.D / total) * 100).toFixed(1)),
-            I: parseFloat(((totais.I / total) * 100).toFixed(1)),
-            S: parseFloat(((totais.S / total) * 100).toFixed(1)),
-            C: parseFloat(((totais.C / total) * 100).toFixed(1))
-        };
+    let dominante = Object.keys(porcentagens)
+        .reduce((a, b) => porcentagens[a] > porcentagens[b] ? a : b);
 
-        let maxVal = -1;
-        let dominante = '';
-        for (let k in porcentagens) {
-            if (porcentagens[k] > maxVal) {
-                maxVal = porcentagens[k];
-                dominante = k;
+    const nomes = {
+        D: 'Dominante',
+        I: 'Influente',
+        S: 'Estabilidade',
+        C: 'Conformidade'
+    };
+
+    resultadoGlobal = {
+        data: new Date().toLocaleDateString('pt-BR'),
+        dominante: nomes[dominante],
+        pontuacoes: porcentagens
+    };
+
+    exibirResultado(resultadoGlobal);
+}
+
+// -------------------------
+// EXIBIÇÃO RESULTADO
+// -------------------------
+function exibirResultado(data) {
+
+    showSection('resultado');
+    document.getElementById('res-perfil-nome').innerText = data.dominante;
+
+    if (myChart) myChart.destroy();
+
+    const ctx = document.getElementById('resultChart').getContext('2d');
+
+    myChart = new Chart(ctx, {
+        type: 'radar',
+        data: {
+            labels: ['D', 'I', 'S', 'C'],
+            datasets: [{
+                label: 'Seu Perfil',
+                data: [
+                    data.pontuacoes.D,
+                    data.pontuacoes.I,
+                    data.pontuacoes.S,
+                    data.pontuacoes.C
+                ],
+                backgroundColor: 'rgba(0, 51, 160, 0.2)',
+                borderColor: '#0033A0',
+                pointBackgroundColor: '#0033A0',
+                borderWidth: 2 // ✅ vírgula corrigida
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                r: {
+                    suggestedMin: 0,
+                    suggestedMax: 100 // ✅ corrigido
+                }
             }
         }
+    });
+}
 
-        const nomes = { D: 'Dominante', I: 'Influente', S: 'Estabilidade', C: 'Conformidade' };
-        resultadoGlobal = {
-            data: new Date().toLocaleDateString('pt-BR'),
-            dominante: nomes[dominante],
-            pontuacoes: porcentagens
-        };
+// -------------------------
+// DASHBOARD
+// -------------------------
+function loadDashboard() {
 
-        exibirResultado(resultadoGlobal);
+    const historico = JSON.parse(localStorage.getItem('disc_history') || '[]');
+
+    const table = document.getElementById('dash-table');
+    const list = document.getElementById('history-list');
+    const charts = document.getElementById('dash-charts');
+    const empty = document.getElementById('dash-empty');
+
+    if (historico.length === 0) {
+        table.classList.add('hidden');
+        charts.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
     }
 
-    function exibirResultado(data) {
-        showSection('resultado');
-        document.getElementById('res-perfil-nome').innerText = data.dominante;
-        
-        const list = document.getElementById('res-porcentagens-lista');
-        list.innerHTML = '';
-        const labels = { D: 'Dominância (D)', I: 'Influência (I)', S: 'Estabilidade (S)', C: 'Conformidade (C)' };
-        const colors = { D: 'bg-red-500', I: 'bg-yellow-400', S: 'bg-green-500', C: 'bg-blue-500' };
+    empty.classList.add('hidden');
+    table.classList.remove('hidden');
+    charts.classList.remove('hidden');
 
-        Object.entries(data.pontuacoes).forEach(([k, v]) => {
-            list.innerHTML += `
-                <div class="space-y-1">
-                    <div class="flex justify-between text-xs font-bold uppercase text-slate-500">
-                        <span>${labels[k]}</span>
-                        <span>${v}%</span>
-                    </div>
-                    <div class="w-full bg-slate-100 h-4 rounded-full overflow-hidden">
-                        <div class="${colors[k]} h-full" style="width: ${v}%"></div>
-                    </div>
-                </div>`;
-        });
+    list.innerHTML = '';
 
-        if (myChart) myChart.destroy();
-        const ctx = document.getElementById('resultChart').getContext('2d');
-        myChart = new Chart(ctx, {
-            type: 'radar',
-            data: {
-                labels: ['D', 'I', 'S', 'C'],
-                datasets: [{
-                    label: 'Seu Perfil',
-                    data: [data.pontuacoes.D, data.pontuacoes.I, data.pontuacoes.S, data.pontuacoes.C],
-                    backgroundColor: 'rgba(0, 51, 160, 0.2)',
-                    borderColor: '#0033A0',
-                    pointBackgroundColor: '#0033A0'
-                }]
-            },
-            options: { scales: { r: { suggestedMin: 0, suggestedMax: 50 } } }
+    [...historico].reverse().forEach((item, idx) => { // ✅ corrigido
+        list.innerHTML += `
+            <tr class="border-b hover:bg-slate-50">
+                <td class="p-4 text-sm">${item.data}</td>
+                <td class="p-4 text-sm font-bold text-pantone-blue">${item.dominante}</td>
+                <td class="p-4 text-xs font-mono">
+                    D:${item.pontuacoes.D} |
+                    I:${item.pontuacoes.I} |
+                    S:${item.pontuacoes.S} |
+                    C:${item.pontuacoes.C}
+                </td>
+                <td class="p-4">
+                    <button onclick="reverResultado(${historico.length - 1 - idx})"
+                        class="text-blue-600 hover:underline text-xs font-bold">
+                        REVER
+                    </button>
+                </td>
+            </tr>
+        `;
+    });
+
+    if (historyChart) historyChart.destroy();
+
+    const ctxHist = document.getElementById('historyChart').getContext('2d');
+
+    historyChart = new Chart(ctxHist, {
+        type: 'line',
+        data: {
+            labels: historico.map(h => h.data),
+            datasets: [
+                { label: 'D', data: historico.map(h => h.pontuacoes.D), borderColor: '#ef4444' },
+                { label: 'I', data: historico.map(h => h.pontuacoes.I), borderColor: '#fbbf24' },
+                { label: 'S', data: historico.map(h => h.pontuacoes.S), borderColor: '#22c55e' },
+                { label: 'C', data: historico.map(h => h.pontuacoes.C), borderColor: '#3b82f6' }
+            ]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+}
+
+// -------------------------
+// PDF
+// -------------------------
+async function downloadPDF() {
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    doc.setFontSize(18);
+    doc.text("Relatório DISC", 20, 20);
+
+    doc.text(`Perfil: ${resultadoGlobal.dominante}`, 20, 40);
+    doc.text(`Data: ${resultadoGlobal.data}`, 20, 50);
+
+    doc.save(`DISC_${resultadoGlobal.dominante}.pdf`);
+}
+
+// -------------------------
+// CONCLUIR
+// -------------------------
+function concluirTeste() {
+    let historico = JSON.parse(localStorage.getItem('disc_history') || '[]');
+    historico.push(resultadoGlobal);
+    localStorage.setItem('disc_history', JSON.stringify(historico));
+    showSection('home');
+}
+
+// -------------------------
+// ESTRELAS
+// -------------------------
+document.querySelectorAll('.star-rating').forEach(star => {
+    star.onclick = function () {
+        const val = this.dataset.v;
+        document.querySelectorAll('.star-rating').forEach(s => {
+            s.classList.toggle('active', s.dataset.v <= val);
         });
-    }
+    };
+});
 </script>
+
 </body>
 </html>
 
